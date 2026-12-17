@@ -2,88 +2,143 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f5f3ee">
 <title>家庭支出</title>
 <style>
 :root{
-  --bg:#f6f4ef; --card:#fff; --ink:#1f2328; --muted:#6b7078; --line:#e6e2d9;
-  --accent:#2f6f5e; --me:#3b6fb6; --wife:#c45a7a; --warn:#b7791f; --ok:#2f855a;
-  --c1:#2f6f5e; --c2:#3b6fb6; --c3:#c45a7a; --c4:#b7791f; --c5:#7b5ea7; --c6:#3c8d9b; --c7:#8a6d3b; --c8:#6b7078; --c9:#d0743c;
+  --bg:#f5f3ee; --card:#fff; --ink:#1d2125; --muted:#737980; --faint:#a3a8ae; --line:#ebe7df; --soft:#f1eee8;
+  --accent:#2f6f5e; --me:#3d6db3; --wife:#c85b7c; --warn:#b7791f; --ok:#2f855a; --fixed:#9fb8ae;
 }
 @media (prefers-color-scheme: dark){
-  :root{ --bg:#16181b; --card:#1f2226; --ink:#e8e6e1; --muted:#9aa0a6; --line:#2e3238; }
+  :root{ --bg:#141619; --card:#1d2024; --ink:#ebe9e4; --muted:#9aa0a6; --faint:#6b7076; --line:#2a2e33; --soft:#24282d; --fixed:#4f6b61; }
 }
-*{box-sizing:border-box}
-body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.5}
-.num{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
-/* lock */
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.45}
+.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+/* ---------- lock ---------- */
 #lock{min-height:100vh;display:grid;place-items:center;padding:24px}
-#lock form{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px;width:min(360px,100%);box-shadow:0 8px 30px rgba(0,0,0,.06)}
-#lock h1{font-size:20px;margin:0 0 4px}
-#lock p{color:var(--muted);margin:0 0 18px;font-size:14px}
-#lock input[type=password]{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font-size:16px;background:var(--bg);color:var(--ink)}
-#lock label{display:flex;gap:6px;align-items:center;color:var(--muted);font-size:13px;margin:10px 0 16px}
-button{font:inherit;cursor:pointer}
-.primary{width:100%;padding:11px;border:0;border-radius:10px;background:var(--accent);color:#fff;font-weight:600}
-#err{color:var(--wife);font-size:13px;min-height:18px;margin-top:8px}
-/* app */
-#app{display:none;max-width:1100px;margin:0 auto;padding:20px 16px 60px}
-header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:14px}
-header h1{font-size:22px;margin:0}
-header .meta{color:var(--muted);font-size:13px}
-header .meta a{color:var(--muted);margin-left:10px}
-nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:18px;border-bottom:1px solid var(--line)}
-nav button{border:0;background:none;padding:8px 12px;border-bottom:2px solid transparent;color:var(--muted);white-space:nowrap}
-nav button.on{color:var(--ink);border-color:var(--accent);font-weight:600}
+#lock form{background:var(--card);border-radius:20px;padding:30px 26px;width:min(360px,100%);box-shadow:0 10px 40px rgba(0,0,0,.07);text-align:center}
+#lock .logo{font-size:40px}
+#lock h1{font-size:20px;margin:6px 0 2px}
+#lock p{color:var(--muted);margin:0 0 20px;font-size:14px}
+#lock input[type=password]{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font-size:16px;background:var(--soft);color:var(--ink);text-align:center;letter-spacing:.1em}
+#lock label{display:flex;gap:6px;align-items:center;justify-content:center;color:var(--muted);font-size:13px;margin:12px 0 16px}
+.primary{width:100%;padding:12px;border-radius:12px;background:var(--accent);color:#fff;font-weight:600}
+#err{color:var(--wife);font-size:13px;min-height:18px;margin-top:10px}
+/* ---------- shell ---------- */
+#app{display:none;max-width:980px;margin:0 auto;padding:16px 16px 90px}
+.top{display:flex;align-items:center;justify-content:space-between;margin:4px 0 12px}
+.top h1{font-size:19px;margin:0}
+.top .meta{color:var(--faint);font-size:12px;text-align:right}
+.top .meta a{color:var(--muted)}
+.tabs{display:flex;background:var(--soft);border-radius:12px;padding:3px;margin-bottom:14px}
+.tabs button{flex:1;padding:8px 4px;border-radius:9px;color:var(--muted);font-size:14px;font-weight:500}
+.tabs button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08);font-weight:600}
+.months{display:flex;gap:6px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none}
+.months::-webkit-scrollbar{display:none}
+.months button{flex:none;padding:6px 13px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-size:13px;color:var(--muted)}
+.months button.on{background:var(--ink);border-color:var(--ink);color:var(--bg);font-weight:600}
 section{display:none} section.on{display:block}
-.grid{display:grid;gap:12px}
-.kpis{grid-template-columns:repeat(auto-fit,minmax(160px,1fr));margin-bottom:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
-.kpi .l{color:var(--muted);font-size:13px}
-.kpi .v{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums;margin-top:2px}
-.kpi .s{color:var(--muted);font-size:12px}
-.two{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
-h2{font-size:16px;margin:0 0 12px}
-h3{font-size:14px;margin:18px 0 8px;color:var(--muted)}
-.bars .row{display:grid;grid-template-columns:90px 1fr 80px;gap:8px;align-items:center;margin:6px 0;font-size:13px}
-.bars .track{height:12px;background:var(--bg);border-radius:6px;overflow:hidden}
-.bars .fill{height:100%;border-radius:6px}
-.split{display:flex;height:14px;border-radius:7px;overflow:hidden;margin:8px 0}
-.legend{display:flex;gap:14px;font-size:13px;color:var(--muted);flex-wrap:wrap}
-.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
-.cols{display:flex;align-items:flex-end;gap:6px;height:170px;padding-top:10px}
-.cols .c{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:11px;color:var(--muted);min-width:0}
-.cols .b{width:100%;max-width:34px;background:var(--accent);border-radius:5px 5px 0 0}
-.cols .t{font-size:10px;color:var(--ink);margin-bottom:2px;white-space:nowrap}
-table{width:100%;border-collapse:collapse;font-size:14px}
-th,td{padding:8px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-th{font-size:12px;color:var(--muted);font-weight:600;position:sticky;top:0;background:var(--card)}
-tr.sub td:nth-child(1){padding-left:26px;color:var(--muted)}
-tr.cat td{background:var(--bg);font-weight:700}
-tr.total td{font-weight:700;border-top:2px solid var(--ink)}
-.tbl{overflow-x:auto}
-.badge{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12px;color:#fff}
-.b-me{background:var(--me)} .b-wife{background:var(--wife)} .b-none{background:var(--line);color:var(--muted)}
-.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
-.filters select,.filters input{padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit;font-size:14px}
-.filters input{flex:1;min-width:140px}
-.note{color:var(--muted);font-size:12px}
-.months td.m{text-align:center;padding:8px 2px}
-.chk{display:inline-block;width:14px;height:14px;border-radius:4px;border:1.5px solid var(--line)}
-.chk.y{background:var(--ok);border-color:var(--ok)}
-.ok{color:var(--ok);font-weight:700}
-.short{color:var(--warn)}
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;margin-bottom:12px}
-.seg button{border:0;background:var(--card);padding:6px 14px;color:var(--muted)}
-.seg button.on{background:var(--accent);color:#fff}
-th.sortable{cursor:pointer} th.sortable:after{content:" ↕";opacity:.4}
+.card{background:var(--card);border-radius:18px;padding:18px;margin-bottom:12px}
+.card h2{font-size:15px;margin:0 0 14px;display:flex;justify-content:space-between;align-items:baseline}
+.card h2 small{font-weight:400;color:var(--muted);font-size:12px}
+.cols2{display:grid;gap:12px;grid-template-columns:1fr}
+@media (min-width:760px){ .cols2{grid-template-columns:1fr 1fr} .cols2>.card{margin-bottom:0} .cols2{margin-bottom:12px} }
+.muted{color:var(--muted)} .faint{color:var(--faint)} .small{font-size:12px}
+/* hero */
+.hero .lbl{color:var(--muted);font-size:13px}
+.hero .big{font-size:38px;font-weight:700;letter-spacing:-.02em;margin:2px 0 4px}
+.hero .big span{font-size:18px;font-weight:500;color:var(--muted);margin-right:3px}
+.delta{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;background:var(--soft);color:var(--muted)}
+.delta.up{color:var(--wife)} .delta.down{color:var(--ok)}
+.parts{display:flex;gap:18px;margin:14px 0 4px;flex-wrap:wrap}
+.parts div{font-size:13px;color:var(--muted)} .parts b{display:block;font-size:17px;color:var(--ink)}
+.split{display:flex;height:8px;border-radius:4px;overflow:hidden;background:var(--soft);margin:14px 0 8px}
+.legend{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}
+/* donut + category list */
+.donutwrap{display:flex;gap:18px;align-items:center}
+.donut{flex:none;position:relative;width:150px;height:150px}
+.donut .c{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font-size:12px;color:var(--muted)}
+.donut .c b{display:block;font-size:16px;color:var(--ink)}
+@media (max-width:520px){ .donutwrap{flex-direction:column} }
+.catlist{flex:1;width:100%}
+.catrow{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;padding:7px 0}
+.ico{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:17px}
+.catrow .nm{font-size:14px;display:flex;justify-content:space-between;gap:6px}
+.catrow .nm .pct{color:var(--faint);font-size:12px}
+.catrow .track{height:5px;border-radius:3px;background:var(--soft);margin-top:5px;overflow:hidden}
+.catrow .track i{display:block;height:100%;border-radius:3px}
+.catrow .amt{font-weight:600;font-size:14px;text-align:right}
+.tag{font-size:10px;padding:0 5px;border-radius:4px;background:var(--soft);color:var(--muted);margin-left:5px;vertical-align:1px;font-weight:500}
+/* trend */
+.trend{display:flex;align-items:flex-end;gap:8px;height:180px;padding-top:18px}
+.trend button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0}
+.trend .stack{width:100%;max-width:38px;display:flex;flex-direction:column-reverse;border-radius:7px;overflow:hidden;opacity:.45;transition:opacity .15s}
+.trend button.on .stack,.trend.all .stack{opacity:1}
+.trend .v{font-size:10px;color:var(--muted);margin-bottom:3px}
+.trend .m{font-size:11px;color:var(--muted);margin-top:5px}
+.trend button.on .m{color:var(--ink);font-weight:700}
+/* tx list */
+.tx{display:grid;grid-template-columns:38px 1fr auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.tx:last-child{border-bottom:0}
+.tx .ico{width:38px;height:38px;border-radius:12px;font-size:18px}
+.tx .t{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tx .s{font-size:12px;color:var(--faint);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tx .a{font-weight:600;text-align:right}
+.tx .a small{display:block;font-weight:400;font-size:11px}
+.who{display:inline-block;width:16px;height:16px;border-radius:50%;color:#fff;font-size:10px;text-align:center;line-height:16px;vertical-align:-3px;margin-right:4px}
+.who.me{background:var(--me)} .who.wife{background:var(--wife)}
+.grp{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);padding:14px 0 4px;font-weight:600}
+.tools{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.seg{display:inline-flex;background:var(--soft);border-radius:10px;padding:3px}
+.seg button{padding:6px 14px;border-radius:8px;font-size:13px;color:var(--muted)}
+.seg button.on{background:var(--card);color:var(--ink);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.search{flex:1;min-width:150px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:14px}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-bottom:6px}
+.chips button{flex:none;padding:5px 11px;border-radius:99px;font-size:13px;background:var(--soft);color:var(--muted)}
+.chips button.on{background:var(--accent);color:#fff}
+.sumline{font-size:13px;color:var(--muted);margin:4px 0 2px}
+.empty{color:var(--faint);text-align:center;padding:30px 0}
+/* fixed */
+.fx-cat{border-bottom:1px solid var(--line);padding:12px 0}
+.fx-cat:last-child{border-bottom:0}
+.fx-head{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;width:100%;text-align:left}
+.fx-head .amt{font-weight:700}
+.fx-items{margin:8px 0 0 44px;display:none}
+.fx-cat.open .fx-items{display:block}
+.fx-it{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:5px 0}
+.fx-it.child{padding-left:14px;color:var(--muted);font-size:13px}
+.fx-it .r{display:flex;gap:8px;align-items:center}
+.chev{color:var(--faint);transition:transform .15s;display:inline-block;margin-left:6px}
+.fx-cat.open .chev{transform:rotate(90deg)}
+/* recon */
+.rc{display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.rc:last-child{border-bottom:0}
+.rc .nm{font-size:14px}
+.rc .meta{font-size:12px;color:var(--faint)}
+.pill{font-size:12px;padding:2px 9px;border-radius:99px;align-self:start;white-space:nowrap}
+.pill.ok{background:rgba(47,133,90,.12);color:var(--ok)}
+.pill.todo{background:rgba(183,121,31,.12);color:var(--warn)}
+.mdots{grid-column:1/-1;display:grid;grid-template-columns:repeat(12,1fr);gap:4px;margin-top:6px}
+.mdots i{height:6px;border-radius:3px;background:var(--soft)}
+.mdots i.y{background:var(--ok)}
+.mdots i.now{outline:1.5px solid var(--faint);outline-offset:1px}
+.mlabels{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;font-size:10px;color:var(--faint);text-align:center;margin-bottom:2px}
+.prog{height:10px;border-radius:5px;background:var(--soft);overflow:hidden;margin:10px 0 6px}
+.prog i{display:block;height:100%;background:var(--ok);border-radius:5px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center}
+.stats div{font-size:12px;color:var(--muted)} .stats b{display:block;font-size:17px;color:var(--ink)}
 </style>
 </head>
 <body>
 <div id="lock">
   <form id="lockForm">
-    <h1>🏠 家庭支出</h1>
+    <div class="logo">🏠</div>
+    <h1>家庭支出</h1>
     <p>請輸入家庭共用密碼</p>
     <input type="password" id="pw" autocomplete="current-password" autofocus>
     <label><input type="checkbox" id="remember"> 在這台裝置記住密碼</label>
@@ -93,23 +148,22 @@ th.sortable{cursor:pointer} th.sortable:after{content:" ↕";opacity:.4}
 </div>
 
 <div id="app">
-  <header>
-    <h1>🏠 <span id="title"></span></h1>
-    <div class="meta">資料同步：<span id="synced"></span><a href="#" id="logout">登出</a></div>
-  </header>
-  <nav id="tabs">
+  <div class="top">
+    <h1 id="title"></h1>
+    <div class="meta">資料同步 <span id="synced"></span><br><a href="#" id="logout">登出</a></div>
+  </div>
+  <div class="tabs" id="tabs">
     <button data-t="overview" class="on">總覽</button>
-    <button data-t="monthly">月度支出</button>
-    <button data-t="family">不定期支出(家庭)</button>
-    <button data-t="recon">對帳表</button>
-    <button data-t="personal">個人支出</button>
-  </nav>
+    <button data-t="tx">明細</button>
+    <button data-t="fixed">固定支出</button>
+    <button data-t="recon">對帳</button>
+  </div>
+  <div class="months" id="months"></div>
 
   <section id="overview" class="on"></section>
-  <section id="monthly"></section>
-  <section id="family"></section>
+  <section id="tx"></section>
+  <section id="fixed"></section>
   <section id="recon"></section>
-  <section id="personal"></section>
 </div>
 
 <script>
@@ -117,19 +171,31 @@ const $ = (s, r = document) => r.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const num = (s) => { const n = parseFloat(String(s ?? "").replace(/[,$\s]/g, "")); return isNaN(n) ? 0 : n; };
 const fmt = (n) => Math.round(n).toLocaleString("zh-TW");
-const PAL = ["--c1","--c2","--c3","--c4","--c5","--c6","--c7","--c8","--c9"].map(v => `var(${v})`);
-const who = (w) => w === "我" ? `<span class="badge b-me">我</span>` : w === "老婆" ? `<span class="badge b-wife">老婆</span>` : `<span class="badge b-none">${esc(w || "—")}</span>`;
-const pDate = (s) => { const m = String(s).match(/^(\d+)\/(\d+)\/(\d{4})$/); return m ? new Date(+m[3], m[1]-1, +m[2]) : null; };
-const ym = (d) => d ? `${d.getFullYear()}/${String(d.getMonth()+1).padStart(2,"0")}` : "";
+const short = (n) => n >= 10000 ? (n / 10000).toFixed(n >= 100000 ? 0 : 1) + "萬" : fmt(n);
+const pDate = (s) => { const m = String(s).match(/^(\d+)\/(\d+)\/(\d{4})$/); return m ? new Date(+m[3], m[1] - 1, +m[2]) : null; };
+const mkey = (d) => d.getFullYear() * 100 + d.getMonth() + 1;
+const mlabel = (k) => `${k % 100}月`;
+
+/* 類別外觀：固定一組顏色與圖示，各頁一致 */
+const CAT = {
+  "子女教育": ["📚", "#3d6db3"], "家庭保險": ["🛡️", "#5b8c7a"], "居住": ["🏠", "#8a6d3b"], "生活": ["🧺", "#6aa38f"],
+  "交通": ["🚗", "#3c8d9b"], "旅遊": ["✈️", "#d0743c"], "購物": ["🛍️", "#c85b7c"], "家電": ["🔌", "#7b5ea7"],
+  "才藝": ["🎨", "#e0a32e"], "餐飲": ["🍽️", "#b5523b"], "紅包": ["🧧", "#d9534f"], "醫療": ["💊", "#4a9d6e"],
+  "儲蓄投資": ["💰", "#2f6f5e"], "年度攤提": ["📅", "#8892a0"], "其他": ["📦", "#8892a0"],
+};
+const catName = (c) => String(c).replace(/費用$/, "").replace(/\s*\/\s*/g, "").replace(/\s*\(.*\)$/, "");
+const look = (c) => CAT[catName(c)] || ["📦", "#8892a0"];
+const icon = (c) => { const [e, col] = look(c); return `<span class="ico" style="background:${col}1f">${e}</span>`; };
+const whoDot = (w) => w === "我" ? `<span class="who me">我</span>` : w === "老婆" ? `<span class="who wife">婆</span>` : "";
 
 /* ---------- 解密 ---------- */
 const unb64 = (s) => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 async function decrypt(pw) {
   const enc = await (await fetch("data.enc.json", {cache: "no-store"})).json();
   const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveKey"]);
-  const key = await crypto.subtle.deriveKey({name:"PBKDF2", salt:unb64(enc.salt), iterations:enc.iter, hash:"SHA-256"},
-    base, {name:"AES-GCM", length:256}, false, ["decrypt"]);
-  const pt = await crypto.subtle.decrypt({name:"AES-GCM", iv:unb64(enc.iv)}, key, unb64(enc.ct));
+  const key = await crypto.subtle.deriveKey({name: "PBKDF2", salt: unb64(enc.salt), iterations: enc.iter, hash: "SHA-256"},
+    base, {name: "AES-GCM", length: 256}, false, ["decrypt"]);
+  const pt = await crypto.subtle.decrypt({name: "AES-GCM", iv: unb64(enc.iv)}, key, unb64(enc.ct));
   return JSON.parse(new TextDecoder().decode(pt));
 }
 async function unlock(pw, remember) {
@@ -138,7 +204,7 @@ async function unlock(pw, remember) {
     const data = await decrypt(pw);
     if (remember) localStorage.setItem("fx-pw", pw);
     $("#lock").style.display = "none"; $("#app").style.display = "block";
-    render(data);
+    init(data);
   } catch (e) {
     localStorage.removeItem("fx-pw");
     $("#err").textContent = "密碼錯誤，請再試一次";
@@ -146,15 +212,8 @@ async function unlock(pw, remember) {
 }
 $("#lockForm").addEventListener("submit", e => { e.preventDefault(); unlock($("#pw").value, $("#remember").checked); });
 $("#logout").addEventListener("click", e => { e.preventDefault(); localStorage.removeItem("fx-pw"); location.reload(); });
-const saved = localStorage.getItem("fx-pw"); if (saved) unlock(saved, true);
 
-$("#tabs").addEventListener("click", e => {
-  const t = e.target.closest("button"); if (!t) return;
-  document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("on", b === t));
-  document.querySelectorAll("section").forEach(s => s.classList.toggle("on", s.id === t.dataset.t));
-});
-
-/* ---------- 解析 ---------- */
+/* ---------- 解析試算表原始資料 ---------- */
 function parseMonthly(rows) {
   const items = [], subtotals = new Map(); let total = 0;
   for (const r of rows.slice(2)) {
@@ -163,21 +222,21 @@ function parseMonthly(rows) {
     if (cat === "總和") { total = num(amt); continue; }
     if (name === "小計") { subtotals.set(cat, num(amt)); continue; }
     const sub = /^\s*└/.test(name || "");
-    const isParent = me === undefined && wife === undefined && !sub; // 父項無勾選框
+    const isParent = me === undefined && wife === undefined && !sub;
     items.push({ cat, name: String(name).replace(/^\s*└\s*/, ""), amt: num(amt), sub, isParent,
       who: me === "TRUE" && wife === "TRUE" ? "共同" : me === "TRUE" ? "我" : wife === "TRUE" ? "老婆" : "" });
   }
-  return { items, subtotals, total, updated: (rows[0] || []).find(c => /最後更新/.test(c || "")) || "" };
+  return { items, subtotals, total };
 }
-function parseTx(rows, map) {
+function parseTx(rows, m) {
   const out = [];
   for (const r of rows.slice(2)) {
-    if (!r || !r[map.date]) continue;
-    const d = pDate(r[map.date]);
-    out.push({ date: r[map.date], d, post: map.post !== undefined ? (r[map.post] || "") : "", cat: r[map.cat] || "其他",
-      item: r[map.item] || "", amt: num(r[map.amt]), who: r[map.who] || "", pay: r[map.pay] || "", card: r[map.card] || "", note: r[map.note] || "" });
+    if (!r || !r[m.date]) continue;
+    const d = pDate(r[m.date]); if (!d) continue;
+    out.push({ date: r[m.date], d, mk: mkey(d), cat: r[m.cat] || "其他", item: (r[m.item] || "").trim(), amt: num(r[m.amt]),
+      who: r[m.who] || "", pay: r[m.pay] || "", card: (r[m.card] || "").trim(), note: r[m.note] || "" });
   }
-  return { list: out, updated: (rows[0] || []).find(c => /最後更新/.test(c || "")) || "" };
+  return out.sort((a, b) => b.d - a.d);
 }
 function parseRecon(rows) {
   const items = []; let paidRow = null;
@@ -187,131 +246,189 @@ function parseRecon(rows) {
     items.push({ cat: r[0], name: r[1], bank: (r[2] || "").trim(), monthly: num(r[3]), yearly: num(r[4]), times: num(r[5]),
       months: r.slice(6, 18).map(v => v === "TRUE"), paid: num(r[18]), left: num(r[19]), done: r[20] === "OK" });
   }
-  return { items, paidRow, updated: (rows[0] || []).find(c => /最後更新/.test(c || "")) || "" };
-}
-const groupSum = (list, key) => { const m = new Map(); for (const x of list) m.set(x[key], (m.get(x[key]) || 0) + x.amt); return [...m].sort((a, b) => b[1] - a[1]); };
-
-/* ---------- 圖表元件 ---------- */
-function bars(pairs, colorOf) {
-  const max = Math.max(1, ...pairs.map(p => p[1]));
-  return `<div class="bars">${pairs.map(([k, v], i) => `<div class="row"><span>${esc(k)}</span>
-    <div class="track"><div class="fill" style="width:${v / max * 100}%;background:${colorOf ? colorOf(k, i) : PAL[i % PAL.length]}"></div></div>
-    <span class="num">${fmt(v)}</span></div>`).join("")}</div>`;
-}
-function splitBar(me, wife, other = 0) {
-  const t = me + wife + other || 1;
-  return `<div class="split"><div style="width:${me/t*100}%;background:var(--me)"></div><div style="width:${wife/t*100}%;background:var(--wife)"></div><div style="width:${other/t*100}%;background:var(--line)"></div></div>
-  <div class="legend"><span><i class="dot" style="background:var(--me)"></i>我 ${fmt(me)}（${Math.round(me/t*100)}%）</span>
-  <span><i class="dot" style="background:var(--wife)"></i>老婆 ${fmt(wife)}（${Math.round(wife/t*100)}%）</span>${other ? `<span><i class="dot" style="background:var(--line)"></i>其他 ${fmt(other)}</span>` : ""}</div>`;
-}
-function cols(pairs) {
-  const max = Math.max(1, ...pairs.map(p => p[1]));
-  return `<div class="cols">${pairs.map(([k, v]) => `<div class="c"><span class="t">${v ? (v >= 1000 ? Math.round(v/1000) + "k" : fmt(v)) : ""}</span>
-    <div class="b" style="height:${v / max * 130}px"></div><span>${esc(k)}</span></div>`).join("")}</div>`;
+  return { items, paidRow };
 }
 
-/* ---------- 畫面 ---------- */
-function render(D) {
+/* ---------- 小元件 ---------- */
+function donut(pairs, total, center) {
+  const R = 60, C = 2 * Math.PI * R; let off = 0;
+  const arcs = pairs.map(([k, v]) => { const len = v / total * C; const s = `<circle r="${R}" cx="75" cy="75" fill="none" stroke="${look(k)[1]}" stroke-width="20" stroke-dasharray="${Math.max(len - 1.5, 0)} ${C}" stroke-dashoffset="${-off}"/>`; off += len; return s; });
+  return `<div class="donut"><svg viewBox="0 0 150 150" width="150" height="150" style="transform:rotate(-90deg)"><circle r="${R}" cx="75" cy="75" fill="none" stroke="var(--soft)" stroke-width="20"/>${arcs.join("")}</svg><div class="c"><div>${center}</div></div></div>`;
+}
+function catRows(pairs, total, fixedSet) {
+  const max = Math.max(...pairs.map(p => p[1]), 1);
+  return pairs.map(([k, v]) => `<div class="catrow">${icon(k)}<div><div class="nm"><span>${esc(catName(k))}${fixedSet?.has(k) ? '<span class="tag">固定</span>' : ""}</span><span class="pct">${Math.round(v / total * 100)}%</span></div>
+    <div class="track"><i style="width:${v / max * 100}%;background:${look(k)[1]}"></i></div></div><div class="amt n">${fmt(v)}</div></div>`).join("");
+}
+function splitBar(me, wife) {
+  const t = me + wife || 1;
+  return `<div class="split"><i style="width:${me / t * 100}%;background:var(--me)"></i><i style="width:${wife / t * 100}%;background:var(--wife)"></i></div>
+  <div class="legend"><span><i class="dot" style="background:var(--me)"></i>我 <b class="n">${fmt(me)}</b> · ${Math.round(me / t * 100)}%</span>
+  <span><i class="dot" style="background:var(--wife)"></i>老婆 <b class="n">${fmt(wife)}</b> · ${Math.round(wife / t * 100)}%</span></div>`;
+}
+function txRow(x) {
+  const meta = [x.date.replace(/\/\d{4}$/, ""), x.card || x.pay, x.note].filter(Boolean).join(" · ");
+  return `<div class="tx">${icon(x.cat)}<div style="min-width:0"><div class="t">${esc(x.item)}</div><div class="s">${whoDot(x.who)}${esc(meta)}</div></div>
+    <div class="a n">${fmt(x.amt)}<small class="faint">${esc(x.cat)}</small></div></div>`;
+}
+
+/* ---------- 主程式 ---------- */
+function init(D) {
   $("#title").textContent = D.title; $("#synced").textContent = D.syncedAt;
   const M = parseMonthly(D.monthly);
-  const F = parseTx(D.family, {date:0, post:1, cat:2, item:3, amt:4, who:5, pay:6, card:7, note:9});
-  const P = parseTx(D.personal, {date:0, cat:1, item:2, amt:3, who:4, pay:5, card:6, note:8});
+  const FAM = parseTx(D.family, {date: 0, cat: 2, item: 3, amt: 4, who: 5, pay: 6, card: 7, note: 9});
+  const PER = parseTx(D.personal, {date: 0, cat: 1, item: 2, amt: 3, who: 4, pay: 5, card: 6, note: 8});
   const RM = parseRecon(D.reconMe), RW = parseRecon(D.reconWife);
 
+  const fixedCats = [...M.subtotals].filter(([, v]) => v);              // [類別, 每月金額]
+  const fixedSet = new Set(fixedCats.map(c => c[0]));
   const leaf = M.items.filter(x => !x.isParent && x.amt);
-  const mMe = leaf.filter(x => x.who === "我").reduce((a, x) => a + x.amt, 0);
-  const mWife = leaf.filter(x => x.who === "老婆").reduce((a, x) => a + x.amt, 0);
-  const catTotals = [...M.subtotals].filter(([, v]) => v).map(([k, v]) => [k.replace(/費用$/, ""), v]).sort((a, b) => b[1] - a[1]);
-  const fTotal = F.list.reduce((a, x) => a + x.amt, 0);
-  const fMe = F.list.filter(x => x.who === "我").reduce((a, x) => a + x.amt, 0);
-  const fWife = F.list.filter(x => x.who === "老婆").reduce((a, x) => a + x.amt, 0);
-  const pTotal = P.list.reduce((a, x) => a + x.amt, 0);
-  // 依消費月份 (日期) 統計
-  const byMonth = new Map(); for (const x of F.list) if (x.d) { const k = x.d.getMonth() + 1; byMonth.set(k, (byMonth.get(k) || 0) + x.amt); }
-  const months = [...byMonth.keys()].sort((a, b) => a - b);
-  const monthPairs = months.length ? Array.from({length: months.at(-1) - months[0] + 1}, (_, i) => [`${months[0] + i}月`, byMonth.get(months[0] + i) || 0]) : [];
+  const fixedMe = leaf.filter(x => x.who === "我").reduce((a, x) => a + x.amt, 0);
+  const fixedWife = leaf.filter(x => x.who === "老婆").reduce((a, x) => a + x.amt, 0);
+  const fixedTotal = M.total;
 
-  $("#overview").innerHTML = `
-  <div class="grid kpis">
-    <div class="card kpi"><div class="l">每月固定支出</div><div class="v">${fmt(M.total || leaf.reduce((a,x)=>a+x.amt,0))}</div><div class="s">年化約 ${fmt((M.total||0)*12)}</div></div>
-    <div class="card kpi"><div class="l">不定期支出（家庭）</div><div class="v">${fmt(fTotal)}</div><div class="s">${F.list.length} 筆</div></div>
-    <div class="card kpi"><div class="l">個人支出</div><div class="v">${fmt(pTotal)}</div><div class="s">${P.list.length} 筆</div></div>
-    <div class="card kpi"><div class="l">對帳已付（我＋老婆）</div><div class="v">${fmt((RM.paidRow||[]).reduce((a,b)=>a+b,0) + (RW.paidRow||[]).reduce((a,b)=>a+b,0))}</div><div class="s">今年累計</div></div>
-  </div>
-  <div class="grid two">
-    <div class="card"><h2>每月固定支出 · 分類</h2>${bars(catTotals)}<h3>負責人分攤</h3>${splitBar(mMe, mWife)}</div>
-    <div class="card"><h2>不定期支出（家庭）· 分類</h2>${bars(groupSum(F.list, "cat"))}<h3>先付款人</h3>${splitBar(fMe, fWife)}</div>
-    <div class="card"><h2>不定期支出（家庭）· 依消費月份</h2>${cols(monthPairs)}<p class="note">依「日期」欄的月份統計</p></div>
-    <div class="card"><h2>對帳表 · 每月實付</h2>${cols((RM.paidRow||[]).map((v,i)=>[`${i+1}月`, v + ((RW.paidRow||[])[i]||0)]))}<p class="note">我＋老婆對帳表「本月實付」合計</p></div>
-  </div>`;
+  // 月份範圍：依不定期支出的日期
+  const keys = [...new Set([...FAM, ...PER].map(x => x.mk))].sort();
+  const allMonths = [];
+  if (keys.length) for (let k = keys[0]; k <= keys.at(-1); k = (k % 100 === 12) ? k + 89 : k + 1) allMonths.push(k);
+  const state = { month: allMonths.at(-1) ?? "all", tab: "overview", txKind: "family", txCat: "", q: "", recon: "me" };
 
-  /* 月度支出 */
-  let html = `<div class="card"><h2>月度固定支出明細</h2><p class="note">${esc(M.updated)}</p><div class="tbl"><table>
-    <thead><tr><th>項目</th><th class="num">金額</th><th>負責人</th></tr></thead><tbody>`;
-  let curCat = null;
-  for (const x of M.items) {
-    if (x.cat !== curCat) {
-      curCat = x.cat;
-      const sum = M.subtotals.get(curCat) ?? M.items.filter(y => y.cat === curCat && !y.sub).reduce((a, y) => a + y.amt, 0);
-      html += `<tr class="cat"><td>${esc(curCat)}</td><td class="num">${fmt(sum)}</td><td></td></tr>`;
-    }
-    if (!x.amt && !x.isParent) { html += `<tr class="${x.sub ? "sub" : ""}" style="opacity:.45"><td>${esc(x.name)}</td><td class="num">—</td><td></td></tr>`; continue; }
-    html += `<tr class="${x.sub ? "sub" : ""}"><td>${x.isParent ? "<b>" + esc(x.name) + "</b>" : esc(x.name)}</td><td class="num">${fmt(x.amt)}</td><td>${x.isParent ? "" : who(x.who)}</td></tr>`;
+  const famOf = (mk) => mk === "all" ? FAM : FAM.filter(x => x.mk === mk);
+  const perOf = (mk) => mk === "all" ? PER : PER.filter(x => x.mk === mk);
+  const nMonths = (mk) => mk === "all" ? allMonths.length : 1;
+
+  /* 月份選擇器 */
+  function drawMonths() {
+    const show = state.tab === "overview" || state.tab === "tx";
+    $("#months").style.display = show ? "" : "none";
+    $("#months").innerHTML = [["all", "全部"], ...allMonths.map(k => [k, mlabel(k)])].map(([k, l]) =>
+      `<button data-m="${k}" class="${String(state.month) === String(k) ? "on" : ""}">${l}</button>`).join("");
+    const on = $("#months .on"); if (on) on.scrollIntoView({inline: "center", block: "nearest"});
   }
-  html += `<tr class="total"><td>總和</td><td class="num">${fmt(M.total)}</td><td></td></tr></tbody></table></div>
-    <h3>負責人統計</h3>${splitBar(mMe, mWife)}</div>`;
-  $("#monthly").innerHTML = html;
+  $("#months").addEventListener("click", e => { const b = e.target.closest("[data-m]"); if (!b) return; state.month = b.dataset.m === "all" ? "all" : +b.dataset.m; drawAll(); });
+  $("#tabs").addEventListener("click", e => {
+    const t = e.target.closest("button"); if (!t) return; state.tab = t.dataset.t;
+    document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("on", b === t));
+    document.querySelectorAll("section").forEach(s => s.classList.toggle("on", s.id === state.tab));
+    drawMonths(); window.scrollTo(0, 0);
+  });
 
-  /* 交易表 (家庭/個人共用) */
-  function txView(el, T, label, showPost) {
-    const cats = [...new Set(T.list.map(x => x.cat))];
-    const people = [...new Set(T.list.map(x => x.who).filter(Boolean))];
-    el.innerHTML = `<div class="card"><h2>${label}</h2><p class="note">${esc(T.updated)}</p>
-      <div class="filters">
-        <select data-f="cat"><option value="">全部類別</option>${cats.map(c => `<option>${esc(c)}</option>`).join("")}</select>
-        <select data-f="who"><option value="">全部付款人</option>${people.map(c => `<option>${esc(c)}</option>`).join("")}</select>
-        <input data-f="q" placeholder="搜尋項目 / 備註 / 信用卡">
+  /* 總覽 */
+  function drawOverview() {
+    const mk = state.month, n = nMonths(mk), fam = famOf(mk);
+    const irr = fam.reduce((a, x) => a + x.amt, 0), fixed = fixedTotal * n, total = fixed + irr;
+    const avgIrr = FAM.reduce((a, x) => a + x.amt, 0) / (allMonths.length || 1);
+    const deltaPct = mk === "all" ? null : Math.round(((fixedTotal + irr) / (fixedTotal + avgIrr) - 1) * 100);
+    const me = fixedMe * n + fam.filter(x => x.who === "我").reduce((a, x) => a + x.amt, 0);
+    const wife = fixedWife * n + fam.filter(x => x.who === "老婆").reduce((a, x) => a + x.amt, 0);
+
+    const catMap = new Map(fixedCats.map(([k, v]) => [k, v * n]));
+    for (const x of fam) catMap.set(x.cat, (catMap.get(x.cat) || 0) + x.amt);
+    const cats = [...catMap].filter(([, v]) => v).sort((a, b) => b[1] - a[1]);
+    const top = fam.slice().sort((a, b) => b.amt - a.amt).slice(0, 5);
+    const title = mk === "all" ? `${mlabel(allMonths[0])}–${mlabel(allMonths.at(-1))} 家庭總支出` : `${mlabel(mk)}家庭總支出`;
+
+    const trend = allMonths.map(k => { const v = famOf(k).reduce((a, x) => a + x.amt, 0); return [k, v]; });
+    const tmax = Math.max(...trend.map(t => t[1] + fixedTotal), 1);
+
+    $("#overview").innerHTML = `
+    <div class="card hero">
+      <div class="lbl">${title}</div>
+      <div class="big n"><span>$</span>${fmt(total)}</div>
+      ${deltaPct !== null ? `<span class="delta ${deltaPct > 0 ? "up" : "down"}">比月平均${deltaPct > 0 ? "多" : "少"} ${Math.abs(deltaPct)}%</span>` : `<span class="delta">平均每月 ${fmt(total / n)}</span>`}
+      <div class="parts">
+        <div><i class="dot" style="background:var(--fixed)"></i>固定支出<b class="n">${fmt(fixed)}</b></div>
+        <div><i class="dot" style="background:var(--accent)"></i>不定期支出<b class="n">${fmt(irr)}</b></div>
+        <div>個人支出<b class="n">${fmt(perOf(mk).reduce((a, x) => a + x.amt, 0))}</b></div>
       </div>
-      <div class="sum note"></div>
-      <div class="tbl"><table><thead><tr>
-        <th class="sortable" data-s="d">日期</th>${showPost ? "<th>入帳月</th>" : ""}<th>類別</th><th>項目</th>
-        <th class="sortable num" data-s="amt">金額</th><th>付款人</th><th>付款方式</th><th>備註</th>
-      </tr></thead><tbody></tbody></table></div></div>`;
-    const st = { cat: "", who: "", q: "", sort: "d", dir: -1 };
-    const draw = () => {
-      let L = T.list.filter(x => (!st.cat || x.cat === st.cat) && (!st.who || x.who === st.who) &&
-        (!st.q || (x.item + x.note + x.card).toLowerCase().includes(st.q.toLowerCase())));
-      L = L.slice().sort((a, b) => ((st.sort === "d" ? (a.d - b.d) : (a.amt - b.amt)) || 0) * st.dir);
-      $(".sum", el).textContent = `共 ${L.length} 筆，合計 ${fmt(L.reduce((a, x) => a + x.amt, 0))} 元`;
-      $("tbody", el).innerHTML = L.map(x => `<tr><td class="num" style="text-align:left">${esc(x.date)}</td>${showPost ? `<td>${esc(x.post)}</td>` : ""}
-        <td>${esc(x.cat)}</td><td>${esc(x.item)}</td><td class="num">${fmt(x.amt)}</td><td>${who(x.who)}</td>
-        <td>${esc(x.pay)}${x.card ? `<div class="note">${esc(x.card)}</div>` : ""}</td><td class="note">${esc(x.note)}</td></tr>`).join("");
-    };
-    el.addEventListener("input", e => { const f = e.target.dataset.f; if (f) { st[f] = e.target.value; draw(); } });
-    el.addEventListener("click", e => { const s = e.target.closest("th[data-s]"); if (!s) return; st.dir = st.sort === s.dataset.s ? -st.dir : -1; st.sort = s.dataset.s; draw(); });
-    draw();
-  }
-  txView($("#family"), F, "不定期支出（家庭）", true);
-  txView($("#personal"), P, "不定期支出（個人）", false);
+      ${splitBar(me, wife)}
+    </div>
 
-  /* 對帳表 */
-  const reconEl = $("#recon");
-  const drawRecon = (R, name) => {
-    const total = R.items.reduce((a, x) => a + x.yearly, 0);
-    reconEl.innerHTML = `<div class="seg"><button data-r="me" class="${name === "me" ? "on" : ""}">我</button><button data-r="wife" class="${name === "wife" ? "on" : ""}">老婆</button></div>
-      <div class="card"><h2>對帳表（${name === "me" ? "我" : "老婆"}）</h2><p class="note">${esc(R.updated)}　年費用合計 ${fmt(total)} 元</p>
-      <div class="tbl"><table class="months"><thead><tr><th>類別</th><th>項目</th><th class="num">月分攤</th><th class="num">年費用</th>
-      ${Array.from({length: 12}, (_, i) => `<th style="text-align:center">${i + 1}</th>`).join("")}<th class="num">已繳/預計</th><th>狀態</th></tr></thead><tbody>
-      ${R.items.map(x => `<tr><td class="note">${esc(x.cat)}</td><td>${esc(x.name)}${x.bank ? `<div class="note">${esc(x.bank)}</div>` : ""}</td>
-        <td class="num">${fmt(x.monthly)}</td><td class="num">${fmt(x.yearly)}</td>
-        ${x.months.map(m => `<td class="m"><span class="chk ${m ? "y" : ""}"></span></td>`).join("")}
-        <td class="num">${x.paid} / ${x.times}</td><td>${x.done ? `<span class="ok">✓ 完成</span>` : `<span class="short">還差 ${x.left}</span>`}</td></tr>`).join("")}
-      ${R.paidRow ? `<tr class="total"><td></td><td>本月實付</td><td></td><td></td>${R.paidRow.map(v => `<td class="m num" style="font-size:11px">${v ? (v >= 1000 ? (v/1000).toFixed(1) + "k" : fmt(v)) : ""}</td>`).join("")}<td class="num">${fmt(R.paidRow.reduce((a, b) => a + b, 0))}</td><td></td></tr>` : ""}
-      </tbody></table></div></div>`;
-  };
-  reconEl.addEventListener("click", e => { const b = e.target.closest("[data-r]"); if (b) drawRecon(b.dataset.r === "me" ? RM : RW, b.dataset.r); });
-  drawRecon(RM, "me");
+    <div class="cols2">
+      <div class="card"><h2>花在哪裡 <small>${cats.length} 個類別</small></h2>
+        <div class="donutwrap">${donut(cats, total, `<b class="n">${short(total)}</b>總支出`)}<div class="catlist">${catRows(cats, total, fixedSet)}</div></div>
+      </div>
+      <div class="card"><h2>每月趨勢 <small>點長條切換月份</small></h2>
+        <div class="trend ${mk === "all" ? "all" : ""}" id="trend">${trend.map(([k, v]) => `<button data-m="${k}" class="${k === mk ? "on" : ""}">
+          <span class="v n">${short(v + fixedTotal)}</span>
+          <span class="stack" style="height:${(v + fixedTotal) / tmax * 130}px"><i style="flex:${fixedTotal};background:var(--fixed)"></i><i style="flex:${v};background:var(--accent)"></i></span>
+          <span class="m">${mlabel(k)}</span></button>`).join("")}</div>
+        <div class="legend" style="justify-content:flex-start;gap:16px;margin-top:10px"><span><i class="dot" style="background:var(--fixed)"></i>固定</span><span><i class="dot" style="background:var(--accent)"></i>不定期</span></div>
+      </div>
+    </div>
+
+    <div class="card"><h2>${mk === "all" ? "最大筆的不定期支出" : `${mlabel(mk)}最大筆的支出`} <small><a href="#" id="seeAll" class="muted">看全部明細 ›</a></small></h2>
+      ${top.length ? top.map(txRow).join("") : `<div class="empty">這個月沒有不定期支出</div>`}
+    </div>`;
+    $("#trend").addEventListener("click", e => { const b = e.target.closest("[data-m]"); if (b) { state.month = +b.dataset.m; drawAll(); } });
+    $("#seeAll").addEventListener("click", e => { e.preventDefault(); $('#tabs [data-t="tx"]').click(); });
+  }
+
+  /* 明細 */
+  const txEl = $("#tx");
+  txEl.innerHTML = `<div class="tools"><div class="seg" id="kind"><button data-k="family" class="on">家庭</button><button data-k="personal">個人</button></div>
+    <input class="search" id="q" placeholder="🔍 搜尋項目、卡別、備註"></div>
+    <div class="chips" id="chips"></div><div class="card" id="txlist" style="padding-top:6px"></div>`;
+  $("#kind").addEventListener("click", e => { const b = e.target.closest("[data-k]"); if (!b) return; state.txKind = b.dataset.k; state.txCat = "";
+    $("#kind").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); drawTx(); });
+  $("#q").addEventListener("input", e => { state.q = e.target.value; drawTx(); });
+  $("#chips").addEventListener("click", e => { const b = e.target.closest("[data-c]"); if (!b) return; state.txCat = b.dataset.c; drawTx(); });
+  function drawTx() {
+    const base = state.txKind === "family" ? famOf(state.month) : perOf(state.month);
+    const cats = [...new Set(base.map(x => x.cat))];
+    $("#chips").innerHTML = [["", "全部"], ...cats.map(c => [c, look(c)[0] + " " + c])].map(([c, l]) => `<button data-c="${esc(c)}" class="${state.txCat === c ? "on" : ""}">${esc(l)}</button>`).join("");
+    const q = state.q.toLowerCase();
+    const L = base.filter(x => (!state.txCat || x.cat === state.txCat) && (!q || (x.item + x.card + x.note + x.cat).toLowerCase().includes(q)));
+    let html = `<div class="sumline">共 ${L.length} 筆 · 合計 <b class="n">${fmt(L.reduce((a, x) => a + x.amt, 0))}</b> 元</div>`;
+    const groups = new Map(); for (const x of L) { if (!groups.has(x.mk)) groups.set(x.mk, []); groups.get(x.mk).push(x); }
+    for (const [k, xs] of groups) html += `<div class="grp"><span>${Math.floor(k / 100)} 年 ${k % 100} 月</span><span class="n">${fmt(xs.reduce((a, x) => a + x.amt, 0))}</span></div>${xs.map(txRow).join("")}`;
+    $("#txlist").innerHTML = L.length ? html : `<div class="empty">沒有符合的支出</div>`;
+  }
+
+  /* 固定支出 */
+  function drawFixed() {
+    const cats = fixedCats.slice().sort((a, b) => b[1] - a[1]);
+    let html = `<div class="card hero"><div class="lbl">每月固定支出</div><div class="big n"><span>$</span>${fmt(fixedTotal)}</div>
+      <span class="delta">一年約 ${fmt(fixedTotal * 12)}</span>${splitBar(fixedMe, fixedWife)}</div>
+      <div class="card"><h2>分類明細 <small>點類別展開</small></h2>`;
+    for (const [cat, v] of cats) {
+      const its = M.items.filter(x => x.cat === cat && x.amt);
+      html += `<div class="fx-cat"><button class="fx-head">${icon(cat)}<span>${esc(catName(cat))}<span class="chev">›</span><div class="small faint">${its.filter(x => !x.isParent).length} 項 · 佔 ${Math.round(v / fixedTotal * 100)}%</div></span><span class="amt n">${fmt(v)}</span></button>
+        <div class="fx-items">${its.map(x => `<div class="fx-it ${x.sub ? "child" : ""}"><span>${x.isParent ? "<b>" + esc(x.name) + "</b>" : esc(x.name)}</span><span class="r">${x.isParent ? "" : whoDot(x.who)}<span class="n">${fmt(x.amt)}</span></span></div>`).join("")}</div></div>`;
+    }
+    const empty = M.items.filter(x => !x.amt && !x.isParent).map(x => x.name);
+    html += `</div>${empty.length ? `<p class="small faint" style="padding:0 6px">尚未填寫金額：${empty.map(esc).join("、")}</p>` : ""}`;
+    $("#fixed").innerHTML = html;
+    $("#fixed").querySelectorAll(".fx-head").forEach(b => b.addEventListener("click", () => b.parentElement.classList.toggle("open")));
+  }
+
+  /* 對帳 */
+  function drawRecon() {
+    const R = state.recon === "me" ? RM : RW;
+    const yearly = R.items.reduce((a, x) => a + x.yearly, 0);
+    const paidAmt = (R.paidRow || []).reduce((a, b) => a + b, 0);
+    const done = R.items.filter(x => x.done).length;
+    const nowM = new Date().getMonth();
+    const sorted = R.items.slice().sort((a, b) => (a.done - b.done) || (b.left - a.left));
+    $("#recon").innerHTML = `<div class="tools"><div class="seg" id="rseg"><button data-r="me" class="${state.recon === "me" ? "on" : ""}">我</button><button data-r="wife" class="${state.recon === "wife" ? "on" : ""}">老婆</button></div></div>
+      <div class="card"><div class="stats">
+        <div>年度應繳<b class="n">${fmt(yearly)}</b></div><div>今年已付<b class="n">${fmt(paidAmt)}</b></div><div>完成項目<b class="n">${done} / ${R.items.length}</b></div></div>
+        <div class="prog"><i style="width:${Math.min(paidAmt / (yearly || 1) * 100, 100)}%"></i></div>
+        <div class="small muted">已付約為年度應繳的 ${Math.round(paidAmt / (yearly || 1) * 100)}%</div></div>
+      <div class="card"><h2>各項繳費進度 <small>綠色 = 該月已繳</small></h2>
+        <div class="mlabels">${Array.from({length: 12}, (_, i) => `<span>${i + 1}</span>`).join("")}</div>
+        ${sorted.map(x => `<div class="rc"><div><div class="nm">${esc(x.name)}</div><div class="meta">${esc(catName(x.cat))} · 每月 ${fmt(x.monthly)} · 年 ${fmt(x.yearly)}${x.bank ? " · " + esc(x.bank) : ""}</div></div>
+          <span class="pill ${x.done ? "ok" : "todo"}">${x.done ? "✓ 完成" : `已繳 ${x.paid}/${x.times}`}</span>
+          <div class="mdots">${x.months.map((m, i) => `<i class="${m ? "y" : ""} ${i === nowM ? "now" : ""}"></i>`).join("")}</div></div>`).join("")}
+      </div>`;
+    $("#rseg").addEventListener("click", e => { const b = e.target.closest("[data-r]"); if (b) { state.recon = b.dataset.r; drawRecon(); } });
+  }
+
+  function drawAll() { drawMonths(); drawOverview(); drawTx(); }
+  drawAll(); drawFixed(); drawRecon();
 }
+
+const saved = localStorage.getItem("fx-pw"); if (saved) unlock(saved, true);
 </script>
 </body>
 </html>
